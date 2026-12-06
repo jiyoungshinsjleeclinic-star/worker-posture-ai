@@ -31,3 +31,12 @@ function updateGuide(){
 const status=document.querySelector('fieldset [role="status"]');
 if(status)new MutationObserver(updateGuide).observe(status,{childList:true,characterData:true,subtree:true});
 updateGuide();
+
+document.getElementById('send-email').addEventListener('click',()=>{
+ const interpretation=document.getElementById('guidance').textContent;
+ const scored=scales.some(scale=>Number(document.getElementById(scale.id).value)>0);
+ const body=scored ? '작업자세 관찰 평가 결과를 공유합니다.\n\n'+interpretation :
+   '작업자세 관찰 평가 안내입니다.\n아직 산출된 평가 점수가 없습니다.';
+ const subject=encodeURIComponent('작업자세 관찰 평가 결과');
+ window.location.href='mailto:?subject='+subject+'&body='+encodeURIComponent(body);
+});
