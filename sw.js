@@ -1,3 +1,10 @@
-const CACHE='posture-shell-v4';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./app.js?assessment=4','./logo.png','./icon-192.png','./icon-512.png','./manifest.webmanifest'])).then(()=>self.skipWaiting())));self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.open(CACHE).then(cache=>cache.match(e.request)).then(r=>r||fetch(e.request)))});
-
-self.addEventListener('activate', e=>e.waitUntil(self.clients.claim()));
+const cacheName='posture-shell-guide-v1';
+self.addEventListener('install',event=>{
+ event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(['./','./index.html','./app.js?assessment=4','./guide.js','./logo.png','./icon-192.png','./icon-512.png','./manifest.webmanifest'])).then(()=>self.skipWaiting()));
+});
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',event=>{
+ if(event.request.method==='GET' && new URL(event.request.url).origin===location.origin){
+  event.respondWith(caches.open(cacheName).then(cache=>cache.match(event.request)).then(hit=>hit||fetch(event.request)));
+ }
+});
